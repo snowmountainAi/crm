@@ -67,6 +67,7 @@ export function primaryWorkspaceDomain(): string | undefined {
 
 export function googleHostedDomainHint(): string | undefined {
 	const { domains, addresses } = allowList();
+	if (domains.length > 1) return addresses.length ? undefined : "*";
 	if (domains[0]) return domains[0];
 
 	const hosts = new Set(
